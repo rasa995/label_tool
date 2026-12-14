@@ -1,4 +1,4 @@
-"""Label Description Tool – QGIS-Port des ArcGIS-Pro-Werkzeugs (LfU).
+"""Label Description Tool
 
 Fuer jede Kategorie eines kategorisierten Layers (Einzelwerte):
   1. Label        = Wert des Label-Felds (Zuordnung ueber das Symbol-Feld)
