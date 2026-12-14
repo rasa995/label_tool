@@ -4,9 +4,6 @@ A QGIS Processing script that writes **labels and descriptions into the legend
 categories** of a layer with categorized symbology, and can optionally **sort
 those categories** by a field.
 
-It is a QGIS port of an ArcGIS Pro tool (LfU). The parameter names and messages
-in the tool are in German.
-
 ## What it does
 
 For every category of a layer with **categorized** symbology (*Kategorisiert*):
