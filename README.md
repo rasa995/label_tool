@@ -1,8 +1,8 @@
 # Label Description Tool (QGIS)
 
-A QGIS Processing script that writes **labels and descriptions into the legend
-categories** of a layer with categorized symbology, and can optionally **sort
-those categories** by a field.
+A QGIS Processing script that sets the **legend labels** of a layer with
+categorized symbology from an attribute field, and can optionally **sort the
+categories** by another field.
 
 ## What it does
 
@@ -10,11 +10,7 @@ For every category of a layer with **categorized** symbology (*Kategorisiert*):
 
 1. **Label**: sets the category label to the value of a chosen label field.
    Features are matched to categories through the symbol field.
-2. **Description**: appends a description text below the label as a new line.
-   The text can contain `[FieldName]` placeholders, which are replaced with the
-   feature's attribute values. QGIS categories have no separate description
-   attribute like ArcGIS does, so the description becomes part of the label.
-3. **Sorting** (optional): orders the categories by a sort field, ascending or
+2. **Sorting** (optional): orders the categories by a sort field, ascending or
    descending. NULL values and the "all other values" category stay at the bottom.
 
 The symbology is changed on the layer itself, and the map is redrawn.
@@ -36,41 +32,22 @@ The symbology is changed on the layer itself, and the map is redrawn.
 
 ## Parameters
 
-| Parameter (German name in QGIS) | Required | Description |
+The parameter names in QGIS are in German.
+
+| Parameter (name in QGIS) | Required | Description |
 |---|---|---|
 | Feature-Layer | yes | The layer whose categorized symbology is updated. |
 | Symbol-Feld | no | Field used to match features to categories. If empty, the field of the symbology is used. |
 | Label-Text | yes | Field whose value becomes the category label. |
-| Beschreibungs Feld | no | Field that replaces the empty placeholder `[]` in the description text. |
-| Beschreibungs-Text | no | Description template, see below. |
-| Excel Zeilenumbruch | no | Removes all line breaks from the description (replaces them with spaces). |
-| Individueller Zeilenumbruch nach Zeichenkette | no | Inserts a line break after each occurrence of this text. |
 | Sortierfeld | no | Field used to sort the categories. If empty, the order is not changed. |
 | Sortierreihenfolge | no | `aufsteigend` (ascending, default) or `absteigend` (descending). |
 
-### Description text syntax
-
-- `[FieldName]` is replaced with the value of that field.
-- `[]` is replaced with the field chosen in **Beschreibungs Feld**.
-- `;` and each new line in the text box become a line break in the legend.
-- A fixed text without placeholders is appended to **every** category. Running
-  the tool again does not append it twice.
-
 **Example**
 
-With the description text
-
-```
-Area: [AREA_HA] ha;Status: [STATUS]
-```
-
-a category labelled from the field `NAME` looks like this in the legend:
-
-```
-Forest North
-Area: 12.5 ha
-Status: protected
-```
+A layer is categorized by the field `CODE` with the values `1`, `2` and `3`.
+Running the tool with **Label-Text** = `NAME` and **Sortierfeld** = `NAME`
+replaces the legend labels `1`, `2`, `3` with the matching names, for example
+`Forest`, `Grassland`, `Water`, in alphabetical order.
 
 ## Errors and warnings
 
@@ -78,11 +55,10 @@ The tool stops with an error if:
 
 - the layer's symbology is not categorized,
 - the categorization uses an expression and not a field,
-- a selected field has an unsupported type,
-- a `[FieldName]` placeholder refers to a field that does not exist.
+- a selected field has an unsupported type.
 
-It shows a warning if the number of `[` and `]` does not match, if some symbology
-values have no matching feature, or if sorting is not possible.
+It shows a warning if some symbology values have no matching feature (those
+categories keep their label), or if the categories cannot be sorted.
 
 ## License
 
