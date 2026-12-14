@@ -17,7 +17,7 @@ The symbology is changed on the layer itself, and the map is redrawn.
 
 ## Requirements
 
-- QGIS 3.x
+- QGIS 3.x & QGIS 4.x
 - A vector layer with **categorized** symbology based on a **field**, not an
   expression.
 - Only text, integer and decimal fields can be used.
